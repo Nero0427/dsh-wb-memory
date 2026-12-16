@@ -104,7 +104,12 @@ function installAssembly(ctx, patchCfg) {
         return out;
       }
 
-      const node = { name: SECTION_NAME, text: rendered.text };
+      // 0.3.0 起宿主把 section.order 写进 system/message 的 source.sections[]，
+      // 并用严格的 lossless JSON 校验 Session 事件；order 缺失（undefined）会让
+      // 整条 system/message 被判为不可序列化、直接抛错。0.2 只是拼字符串，缺
+      // order 无碍，所以这里必须补一个有限数。放在 purge 正文区（capabilities
+      // = -99999）之后、尾部锚点之前，保持「注入靠前、锚点最后」的语义。
+      const node = { name: SECTION_NAME, text: rendered.text, order: -99998 };
       const sections = out.sections.slice();
       // 插在 purge 的尾部锚点之前，保住它的锚点仍在最后
       const anchorIdx = sections.findIndex((s) => /^dsh-purge.*anchor/i.test(String(s?.name || "")));

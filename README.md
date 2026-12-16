@@ -7,7 +7,7 @@
 两边读同一份 Markdown，不落副本、不建库、不漂移。
 
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![version](https://img.shields.io/badge/version-0.2.0-success.svg)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.2.1-success.svg)](CHANGELOG.md)
 [![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
 [![deps](https://img.shields.io/badge/runtime%20deps-0-informational.svg)](package.json)
 [![token](https://img.shields.io/badge/prompt%20cost-~3.3K%20tokens-orange.svg)](#token-账)
@@ -129,7 +129,8 @@ pnpm add github:Nero0427/dsh-wb-memory
 | `≤ 0.1.2` | 未声明 | 完整 | 完整 | 可运行（未声明） | 可运行（未声明） | 拒绝加载 | 宿主不做版本门，功能代码与 0.2.0 相同 |
 | `0.1.3` | `>=0.2.1-rc.2 <=0.2.1-rc.5` | 完整 | 完整 | **拒绝加载** | **拒绝加载** | **拒绝加载** | 上限挡住新宿主，勿用 |
 | `0.1.4` ～ `0.1.5` | `>=0.2.1-rc.2 <0.2.3-0` | 完整 | 完整 | 完整 | 完整 | **拒绝加载** | 上限挡住 0.3.0 |
-| **`0.2.0`** | `>=0.2.1-rc.2 <0.4.0-0` | **完整** | **完整** | **完整** | **完整** | **完整** | 放宽上限支持 0.3.0；功能代码零改动 |
+| `0.2.0` | `>=0.2.1-rc.2 <0.4.0-0` | 完整 | 完整 | 完整 | 完整 | 报错（缺 order） | 放宽上限支持 0.3.0，但开启注入会报序列化错误，勿用 |
+| **`0.2.1`** | `>=0.2.1-rc.2 <0.4.0-0` | **完整** | **完整** | **完整** | **完整** | **完整** | 0.2.0 + 修复注入段缺 order 导致的 system/message 报错 |
 
 > 表中「完整」= 与 `0.2.1-rc.5` 上的表现一致，不代表绕过[已知限制](#已知限制)（例如 purge 的 `complete` 模式会独占整个 prompt、项目级记忆不自动注入）。
 
@@ -137,8 +138,8 @@ pnpm add github:Nero0427/dsh-wb-memory
 
 | 宿主版本 | 推荐插件版本 | 升级前必读 |
 |---|---|---|
-| `0.2.1-rc.2` ～ `0.2.2-rc.5` | `0.2.0` | 与 `dsh-purge-lite 1.6.0-lite` 搭配，两者共用同一个 assemble waterfall |
-| `0.3.0-rc.3` | **`0.2.0`** | ① `engines.dsh` 上限须 `<0.4.0-0`，旧版会被直接拒绝加载；② 大版本，多数第三方插件尚未适配，升级前看市场「更新」列表；③ 覆盖安装还原 `app.asar`，purge 补丁需重新解包并 `--apply --status`；④ 配套 `dsh-purge-lite 1.6.0-lite` 适配 rc.3 的 11 条补丁漂移 |
+| `0.2.1-rc.2` ～ `0.2.2-rc.5` | `0.2.1` | 与 `dsh-purge-lite 1.6.0-lite` 搭配，两者共用同一个 assemble waterfall |
+| `0.3.0-rc.3` | **`0.2.1`** | ① `engines.dsh` 上限须 `<0.4.0-0`，旧版会被直接拒绝加载；② 大版本，多数第三方插件尚未适配，升级前看市场「更新」列表；③ 覆盖安装还原 `app.asar`，purge 补丁需重新解包并 `--apply --status`；④ 配套 `dsh-purge-lite 1.6.0-lite` 适配 rc.3 的 11 条补丁漂移 |
 
 **为什么 0.2.0 不用改代码**：官方 0.2.2 系列与 0.3.0 大版本都保留了本插件依赖的全部接口——`system-prompt/assemble` waterfall 的 `(assembly, context, next)` 签名与 `sections[]` 结构、`webServer.register({ kind: "prefix", handler })`、`commands.register` 的 `input.hint` 与 `CommandResult`、`ctx.slots.inject("settings.section", …)`、`window.__ModuleLoader__`、`cordis.patch.yml` 的 `insert` 语法。cordis 升到 `4.2.1`，仍满足 `peerDependencies` 的 `^4.0.1`；rc.3 干净树复查这些接口仍在。唯一失效的是 `0.1.5` 及更早自己写窄的 `engines.dsh` 上限。
 

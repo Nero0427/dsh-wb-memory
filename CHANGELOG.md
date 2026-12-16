@@ -6,6 +6,15 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+
+Bugfix：修复 0.3.0 上开启注入后每条消息报 `session event "system/message" carries non-JSON-serializable data`。
+
+### Fixed
+
+- `src/lib/index.js`：注入的 `dsh-wb-memory` section 缺 `order` 字段；0.3.0 宿主把 `order: undefined` 写进 `system/message` 的 `source.sections[]`，被 `Session.append` 的 lossless JSON 校验拒绝。补 `order: -99998`（purge 正文区之后、尾部锚点之前）。
+- `verify/all.mjs`：新增回归断言「注入段带有限 order」，自测 51/0。
+
 ## [0.2.0] - 2026-12-16
 
 宿主适配：**功能代码零改动**（`src/` 与 `cordis.patch.yml` 与 0.1.5 完全一致），只放宽 `engines.dsh` 上限以支持 0.3.0-rc.3。
@@ -123,7 +132,8 @@
 - 注入块开头声明性质（资料而非指令），防止陈旧记忆被当作当前约束。
 - 记忆协议要求"发现陈旧条目直接改掉或删掉"，不在后面追加"已更新"。
 
-[Unreleased]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.1.5...v0.2.0
 [0.1.5]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.1.3...v0.1.4

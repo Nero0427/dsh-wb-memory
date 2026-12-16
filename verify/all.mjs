@@ -106,6 +106,7 @@ const names = out.sections.map((x) => x.name);
 check("顺序 purge -> memory -> anchor", names.join(",") === "dsh-purge,dsh-wb-memory,dsh-purge:anchor", names.join(","));
 check("原 purge 正文未被改动", out.sections[0].text === "P" && out.sections[2].text === "A");
 check("注入正文非空", (out.sections[1].text || "").length > 3000, out.sections[1].text.length + " 字符");
+check("注入段带有限 order（0.3 source.sections 严格序列化要求）", Number.isFinite(out.sections[1].order), String(out.sections[1].order));
 
 const again = await handlers["system-prompt/assemble"](out, {}, async () => out);
 check("重复装配不叠加", again.sections.length === 3);
