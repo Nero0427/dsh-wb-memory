@@ -6,6 +6,20 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+宿主适配：**功能代码零改动**（`src/` 与 `cordis.patch.yml` 与 0.1.5 完全一致），只放宽 `engines.dsh` 上限以支持 0.3.0-rc.3。
+
+### Changed
+
+- `engines.dsh` 从 `>=0.2.1-rc.2 <0.2.3-0` 放宽到 `>=0.2.1-rc.2 <0.4.0-0`。旧上限会让宿主 `dsh-app-boot` 在 0.3.0 上直接拒绝加载本插件。
+- README / release-notes / 本文件的版本支持矩阵补 0.3.0-rc.3 列，六个宿主版本统一推荐 `0.2.0`。
+
+### Verified
+
+- 从 rc.3 官方 `app.asar` 导出的干净树复查（cordis `4.2.1`）：`system-prompt/assemble` waterfall、webServer 的 prefix 路由、commands 的 `input.hint`、`dsh-client-ui-slots` / `window.__ModuleLoader__` 均在，依赖接口无破坏性变化。
+- rc.3 真实 `evaluatePluginCompatibility` 判定 `0.2.0` 在 0.2.2-rc.5 与 0.3.0-rc.3 上均为 OK。
+
 ## [0.1.5] - 2026-11-21
 
 维护版本，**功能代码零改动**（`src/` 与 `cordis.patch.yml` 与 0.1.4 完全一致）。
@@ -109,7 +123,8 @@
 - 注入块开头声明性质（资料而非指令），防止陈旧记忆被当作当前约束。
 - 记忆协议要求"发现陈旧条目直接改掉或删掉"，不在后面追加"已更新"。
 
-[Unreleased]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.1.5...v0.2.0
 [0.1.5]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/Nero0427/dsh-wb-memory/compare/v0.1.2...v0.1.3
